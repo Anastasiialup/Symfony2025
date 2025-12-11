@@ -9,7 +9,7 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class Lab1Controller extends AbstractController
 {
-    // Ваш масив для імітації "бази даних"
+    // Масив для імітації "бази даних"
     private $items = [];
 
     /**
