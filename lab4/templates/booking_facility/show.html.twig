@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}BookingFacility{% endblock %}
+
+{% block body %}
+    <h1>BookingFacility</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ booking_facility.id }}</td>
+            </tr>
+            <tr>
+                <th>Quantity</th>
+                <td>{{ booking_facility.quantity }}</td>
+            </tr>
+            <tr>
+                <th>PriceAtBooking</th>
+                <td>{{ booking_facility.priceAtBooking }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_booking_facility_index') }}">back to list</a>
+
+    <a href="{{ path('app_booking_facility_edit', {'id': booking_facility.id}) }}">edit</a>
+
+    {{ include('booking_facility/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dormitory index{% endblock %}
+
+{% block body %}
+    <h1>Dormitory index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>City</th>
+                <th>Phone</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for dormitory in dormitories %}
+            <tr>
+                <td>{{ dormitory.id }}</td>
+                <td>{{ dormitory.name }}</td>
+                <td>{{ dormitory.address }}</td>
+                <td>{{ dormitory.city }}</td>
+                <td>{{ dormitory.phone }}</td>
+                <td>
+                    <a href="{{ path('app_dormitory_show', {'id': dormitory.id}) }}">show</a>
+                    <a href="{{ path('app_dormitory_edit', {'id': dormitory.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_dormitory_new') }}">Create new</a>
+{% endblock %}

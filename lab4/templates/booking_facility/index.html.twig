@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}BookingFacility index{% endblock %}
+
+{% block body %}
+    <h1>BookingFacility index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Quantity</th>
+                <th>PriceAtBooking</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for booking_facility in booking_facilities %}
+            <tr>
+                <td>{{ booking_facility.id }}</td>
+                <td>{{ booking_facility.quantity }}</td>
+                <td>{{ booking_facility.priceAtBooking }}</td>
+                <td>
+                    <a href="{{ path('app_booking_facility_show', {'id': booking_facility.id}) }}">show</a>
+                    <a href="{{ path('app_booking_facility_edit', {'id': booking_facility.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_booking_facility_new') }}">Create new</a>
+{% endblock %}

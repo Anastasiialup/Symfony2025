@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit BookingFacility{% endblock %}
+
+{% block body %}
+    <h1>Edit BookingFacility</h1>
+
+    {{ include('booking_facility/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_booking_facility_index') }}">back to list</a>
+
+    {{ include('booking_facility/_delete_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New BookingFacility{% endblock %}
+
+{% block body %}
+    <h1>Create new BookingFacility</h1>
+
+    {{ include('booking_facility/_form.html.twig') }}
+
+    <a href="{{ path('app_booking_facility_index') }}">back to list</a>
+{% endblock %}
